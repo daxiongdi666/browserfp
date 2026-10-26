@@ -116,9 +116,25 @@ def key_of(case):
 #   safari-mobile 12–14  有 TLS profile，但 h2 表里没有它们（iOS 12/13 那会儿
 #                        的采集没带 h2）。两层缺一层就出不了这个指纹 ——
 #                        web_proxy 的 fingerprint_connect 会在握手前挡掉。
+#   chrome-mobile / edge-mobile / opera-mobile 154-156
+#                        段表 chrome-mobile.json 的末段 substitutable=false
+#                        （段内无实采 golden），三家来源库也都没建模过这几个
+#                        版本 —— 桌面侧靠 chrome.json 扩段拿到替代，移动侧拿
+#                        不到。**与 safari 12-14 不同，这三家是可补的**：真机
+#                        采一次 Android 就能清掉（oracle/capture_browser.py
+#                        目前没有 Android 分支，要另起一条）。
+#                        **不许借桌面那份顶上** —— Android Chrome 的
+#                        ClientHello 与桌面不同，段表刻意分开建就是因为这个。
+#                        这几行是 2026-10-25 把扫描上限从 153 抬到 156（为覆盖
+#                        Codex Desktop 的 Chrome/156）之后新**暴露**的旧缺口，
+#                        不是覆盖倒退；生产三台当时的 no_profile 全是桌面
+#                        chrome/156 与 edge/156，移动端一条都没有。
 UNREACHABLE = {
     ("safari", 12), ("safari", 13), ("safari", 14),
     ("safari-mobile", 12), ("safari-mobile", 13), ("safari-mobile", 14),
+    ("chrome-mobile", 154), ("chrome-mobile", 155), ("chrome-mobile", 156),
+    ("edge-mobile", 154), ("edge-mobile", 155), ("edge-mobile", 156),
+    ("opera-mobile", 154), ("opera-mobile", 155), ("opera-mobile", 156),
 }
 
 

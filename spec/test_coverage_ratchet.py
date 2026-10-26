@@ -26,9 +26,22 @@ from oracle.uamap import UAMapper                              # noqa: E402
 # 降下来后手动改小，这样"覆盖变好"是一次显式的决定而不是自动漂移。
 BASELINE = {
     "chrome": 0,             # 已全覆盖
-    "chrome-mobile": 0,      # 已全覆盖
+    # ⛔ 154-156 —— 抬高扫描上限（TARGETS 70..153 → 70..156，2026-10-25）后新**暴露**
+    # 的旧缺口，不是覆盖倒退：段表 chrome-mobile.json 的末段 substitutable=false
+    # （"段内无实采 golden"），而三家来源库都没建模过这几个版本，于是桌面侧靠
+    # chrome.json 扩段拿到的替代，移动侧拿不到。
+    #
+    # **不能借桌面那份顶上**：Android Chrome 的 ClientHello 与桌面不同（段表刻意分开
+    # 建就是因为这个），拿桌面指纹冒充移动端正是 split-brain。要清掉这 3 个得真机采
+    # 一次 Android（oracle/capture_browser.py 没有 Android 分支，需要另起一条）。
+    #
+    # 生产侧目前**零命中**：.75/.113/.184 三台 10-23~10-25 的 no_profile 全是
+    # chrome/156 与 edge/156（桌面），chrome-mobile 一条都没有。
+    "chrome-mobile": 3,
     "firefox": 0,            # 已全覆盖（78/83/111/121 四份 Linux 容器实采作锚）
     "firefox-mobile": 0,     # 同上（桌面等价回落 + 145-153 派生）
+    "edge-mobile": 3,        # 154-156，与 chrome-mobile 同一个原因（衍生品牌查内核段表）
+    "opera-mobile": 3,       # 同上
     "safari": 3,             # 12-14 —— 闭源无段表，桌面侧无数据
     "safari-mobile": 0,      # 已全覆盖
 }

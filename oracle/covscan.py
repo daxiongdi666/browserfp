@@ -32,10 +32,10 @@ SEGMENTS_DIR = os.path.join(HERE, "..", "spec", "segments")
 TARGETS = {
     "chrome": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/{v}.0.0.0 Safari/537.36", 70, 153),
+        "(KHTML, like Gecko) Chrome/{v}.0.0.0 Safari/537.36", 70, 156),
     "chrome-mobile": (
         "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/{v}.0.0.0 Mobile Safari/537.36", 70, 153),
+        "(KHTML, like Gecko) Chrome/{v}.0.0.0 Mobile Safari/537.36", 70, 156),
     "firefox": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:{v}.0) "
         "Gecko/20100101 Firefox/{v}.0", 78, 153),
@@ -50,19 +50,19 @@ TARGETS = {
     "edge": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
         "(KHTML, like Gecko) Chrome/{v}.0.0.0 Safari/537.36 Edg/{v}.0.0.0",
-        79, 153),          # Chromium 版 Edge 从 79 起
+        79, 156),          # Chromium 版 Edge 从 79 起
     "edge-mobile": (
         "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
         "(KHTML, like Gecko) Chrome/{v}.0.0.0 Mobile Safari/537.36 "
-        "EdgA/{v}.0.0.0", 79, 153),
+        "EdgA/{v}.0.0.0", 79, 156),
     "opera": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
         "(KHTML, like Gecko) Chrome/{v}.0.0.0 Safari/537.36 OPR/117.0.0.0",
-        70, 153),
+        70, 156),
     "opera-mobile": (
         "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
         "(KHTML, like Gecko) Chrome/{v}.0.0.0 Mobile Safari/537.36 "
-        "OPR/91.0.0.0", 70, 153),
+        "OPR/91.0.0.0", 70, 156),
     "safari": (
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 "
         "(KHTML, like Gecko) Version/{v}.0 Safari/605.1.15", 12, 27),

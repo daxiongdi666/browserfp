@@ -2,7 +2,7 @@
   "brand": "chrome",
   "scanned": [
     70,
-    155
+    156
   ],
   "segments": [
     {
@@ -969,7 +969,7 @@
       "from": 153,
       "same_as_desktop": false,
       "substitutable": true,
-      "substitution_reason": "['real'] 各自内部一致（共 1 个版本） (M154 & M155 三表同 M153；BoringSSL revision 变但扩展/签名/curves 表未变)",
+      "substitution_reason": "['real'] 各自内部一致（共 1 个版本） (M154 & M155 & M156 三表同 M153；BoringSSL revision 变但扩展/签名/curves 表未变。M156 另有真机实采印证：Chrome for Testing 156.0.8078.47 的 ClientHello 与 golden chrome153 在全部确定性维度逐字段相同——cipher 列表、扩展集合(去 GREASE/SNI)、sigalgs、curves、alpn、supported_versions、psk_modes、cert_compression、point_formats、ech、client_version；差异只有扩展顺序(Chrome 自 110 起随机置换)与 GREASE 取值(每连接随机)，JA4_b/JA4_c 与 real:chrome153 profile 完全一致)",
       "tables": {
         "alps": true,
         "boringssl": "1a5078d343ba5d9501062caf11e3173fc364dc59",
@@ -1065,7 +1065,7 @@
           "SSL_SIGN_RSA_PKCS1_SHA1"
         ]
       },
-      "to": 155
+      "to": 156
     }
   ],
   "substitutable_segments": 10,
