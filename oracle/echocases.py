@@ -134,12 +134,6 @@ def key_of(case):
 UNREACHABLE = {
     ("safari", 12), ("safari", 13), ("safari", 14),
     ("safari-mobile", 12), ("safari-mobile", 13), ("safari-mobile", 14),
-    ("chrome-mobile", 154), ("chrome-mobile", 155), ("chrome-mobile", 156),
-    ("chrome-mobile", 157),
-    ("edge-mobile", 154), ("edge-mobile", 155), ("edge-mobile", 156),
-    ("edge-mobile", 157),
-    ("opera-mobile", 154), ("opera-mobile", 155), ("opera-mobile", 156),
-    ("opera-mobile", 157),
 }
 
 

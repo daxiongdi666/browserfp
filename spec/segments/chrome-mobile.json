@@ -2,7 +2,7 @@
   "brand": "chrome-mobile",
   "scanned": [
     70,
-    153
+    157
   ],
   "segments": [
     {
@@ -882,7 +882,7 @@
       "from": 153,
       "same_as_desktop": true,
       "substitutable": false,
-      "substitution_reason": "\u6bb5\u5185\u65e0\u5b9e\u91c7 golden",
+      "substitution_reason": "\u6bb5\u5185\u65e0\u5b9e\u91c7 golden (2026-11-07 \u7531 153 \u6269\u5230 157\uff1a\u6e90\u7801\u6309\u5e73\u53f0\u6c42\u503c\u5224\u5b9a M154/155/156/157 \u7684 Android \u8868\u4e0e\u540c\u7248\u672c\u684c\u9762\u8868**\u9010\u5b57\u6bb5\u76f8\u540c**\uff08extensions_set/sign_sigalgs/verify_sigalgs/verify_prefs/curves/key_share_groups/ext_order/alps/ech/channel_id/cipher_excludes \u5168\u7b49\uff0c\u542b\u540e\u91cf\u5b50\u7ec4x25519_mlkem768 \u4e24\u5e73\u53f0\u5747\u5df2\u542f\u7528\uff09\uff0c\u4e14 M154-157 \u7684 Android \u8868\u76f8\u4e92\u4e4b\u95f4\u4e5f\u540c\u6bb5\uff08\u53ea\u6709 tag \u4e0eboringssl_revision \u53d8\uff09\u3002\u6545\u672c\u6bb5 substitutable \u4ecd\u4e3a false\uff08\u6bb5\u5185\u786e\u5b9e\u6ca1\u6709\u5b9e\u91c7 Android golden\uff09\uff0c\u4f46 same_as_desktop=true \u6210\u7acb \u2014\u2014 \u8d70 uamap \u7684\u684c\u9762\u7b49\u4ef7\u56de\u843d\uff0c\u7528\u7684\u662f\u540c\u7248\u672c\u684c\u9762 profile \u7684\u5b57\u8282\u3002 \u26a0 \u4e0e 133-152 \u540c\u4e00\u7c7b\u8bc1\u636e\u3001\u4e5f\u540c\u4e00\u4e2a\u5c40\u9650\uff1achromiumsrc.py \u81ea\u5df1\u5199\u660e\u6e90\u7801\u53ea\u80fd\u5426\u8bc1\u4e0d\u80fd\u8bc1\u660e\uff08Finch \u53ef\u5728\u8fd0\u884c\u671f\u8986\u76d6\uff09\uff0c\u6240\u4ee5\u8fd9\u51e0\u7248\u82e5 Android \u4fa7\u5b9e\u9645\u884c\u4e3a\u4e0e\u684c\u9762\u5206\u53c9\uff0c\u672c\u5224\u5b9a\u4f1a\u5931\u6548\u3002 \u5bf9\u6bd4\u53c2\u7167\uff1aM131 \u7684\u540c\u4e00\u5224\u5b9a\u7ed9\u51fa\u7684\u662f**\u6709**\u5dee\u5f02\uff08android curves=boringssl-default \u65e0 PQ\uff0cdesktop \u5df2\u6709 x25519_mlkem768\uff09\uff0c\u4e0e curl_cffi \u771f\u673a target chrome131_android \u7684\u5b9e\u91c7\u543b\u5408 \u2014\u2014 \u8bf4\u660e\u8fd9\u6761\u5224\u636e\u5728\u8be5\u7ef4\u5ea6\u4e0a\u662f\u654f\u611f\u7684\u3001\u4e0d\u662f\u6052\u56de\u2018\u65e0\u5dee\u5f02\u2019\u3002",
       "tables": {
         "alps": true,
         "boringssl": "1a5078d343ba5d9501062caf11e3173fc364dc59",
@@ -978,7 +978,7 @@
           "SSL_SIGN_RSA_PKCS1_SHA1"
         ]
       },
-      "to": 153
+      "to": 157
     }
   ],
   "substitutable_segments": 2,

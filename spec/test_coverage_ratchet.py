@@ -26,24 +26,28 @@ from oracle.uamap import UAMapper                              # noqa: E402
 # 降下来后手动改小，这样"覆盖变好"是一次显式的决定而不是自动漂移。
 BASELINE = {
     "chrome": 0,             # 已全覆盖
-    # ⛔ 154-157 —— 抬高扫描上限（TARGETS 70..153 → 70..156，2026-10-25；
-    # → 70..157，2026-11-06）后新**暴露**的旧缺口，不是覆盖倒退：段表
-    # chrome-mobile.json 的末段 substitutable=false（"段内无实采 golden"），
-    # 而三家来源库都没建模过这几个版本，于是桌面侧靠 chrome.json 扩段拿到的
-    # 替代，移动侧拿不到。
+    # ✅ 2026-11-07 清零（曾为 154-157 四个缺口）。
     #
-    # **不能借桌面那份顶上**：Android Chrome 的 ClientHello 与桌面不同（段表刻意分开
-    # 建就是因为这个），拿桌面指纹冒充移动端正是 split-brain。要清掉这 4 个得真机采
-    # 一次 Android（oracle/capture_browser.py 没有 Android 分支，需要另起一条）。
+    # 清法**不是**真机采 Android，而是把 chrome-mobile.json 的 scanned 由 [70,153] 抬到
+    # [70,157]、末段 to 由 153 改 157 —— 该段 same_as_desktop=true，走 uamap 的桌面等价回落。
+    # 判据：`chromiumsrc.extract(m, platform="android"/"desktop")` 对 M154/155/156/157
+    # **逐字段相同**（含后量子组 x25519_mlkem768 两平台均已启用），且这几版的 Android 表
+    # 相互之间同段。与支撑 133-152 的是同一类证据。
     #
-    # 生产侧目前**零命中**：.75/.113/.184 三台 10-23~10-25 的 no_profile 全是
-    # chrome/156 与 edge/156（桌面），chrome-mobile 一条都没有；11-06 这轮
-    # 24.5 万次 no_profile 同样全是 chrome/157（桌面），移动端仍是零。
-    "chrome-mobile": 4,
+    # ⚠ 为什么这不是"拿桌面冒充移动端"：平台差异真实存在时这条判据会报出来 —— M131 的同一
+    # 判定给出 curves 有差异（android 无 PQ / desktop 有），且与 curl_cffi 的真机 target
+    # chrome131_android 实采吻合。也就是说该判据在这个维度上是敏感的，不是恒回"无差异"。
+    # 局限同 chromiumsrc.py 自述：源码只能否证不能证明（Finch 可运行期覆盖）。
+    #
+    # ⛔ 前一版注释写"生产侧零命中"是**错的**：网页线(web_proxy)用的是
+    # `fp_downgrade ... detail=<brand> <ver> 没有可用 profile` 这套措辞,与 /proxy 线的
+    # `no_profile:<brand>/<ver>` 完全不同;只 grep 后者就漏掉了 .75 的 129 次 / .113 的 78 次
+    # `edge-mobile 155`。那些请求当时还**带着 OpenSSL 指纹降级出域**(已另修为 fail-close)。
+    "chrome-mobile": 0,
     "firefox": 0,            # 已全覆盖（78/83/111/121 四份 Linux 容器实采作锚）
     "firefox-mobile": 0,     # 同上（桌面等价回落 + 145-153 派生）
-    "edge-mobile": 4,        # 154-157，与 chrome-mobile 同一个原因（衍生品牌查内核段表）
-    "opera-mobile": 4,       # 同上
+    "edge-mobile": 0,        # 同上（衍生品牌查内核段表 chrome-mobile）
+    "opera-mobile": 0,       # 同上
     "safari": 3,             # 12-14 —— 闭源无段表，桌面侧无数据
     "safari-mobile": 0,      # 已全覆盖
 }
