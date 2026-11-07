@@ -53,13 +53,21 @@ has to be backed by something that can fail.
 
 | Browser | Versions |
 |---|---|
-| Chrome (desktop & mobile) | **70 – 153** |
-| Edge | **79 – 153** |
+| Chrome (desktop) | **70 – 157** |
+| Chrome (mobile) | **70 – 153** |
+| Edge (desktop) | **79 – 157** |
+| Edge (mobile) | **79 – 153** |
 | Firefox (desktop & mobile) | **78 – 153** |
-| Opera (desktop & mobile) | **70 – 153** |
+| Opera (desktop) | **70 – 157** |
+| Opera (mobile) | **70 – 153** |
 | Safari (desktop & mobile) | **15 – 27** |
 
-That's **570 (brand, version) pairs**. They collapse to far fewer distinct byte
+That's **656 (brand, version) pairs**. Desktop 154–157 are covered by extending the
+chrome segment; the mobile segment table's last segment is `substitutable=false`
+(no captured golden inside the segment), and we deliberately do **not** borrow the
+desktop profile for it -- Android Chrome's ClientHello differs from desktop, and
+passing a desktop fingerprint off as mobile is exactly the split-brain this library
+refuses. Hence the differing upper bounds above. They collapse to far fewer distinct byte
 forms, because consecutive releases usually share a byte-identical ClientHello:
 
 | | |
@@ -309,7 +317,7 @@ See [NOTICE](NOTICE) for the full provenance of the fingerprint data.
 **QUIC/HTTP-3 is identify-only, deliberately.** Emitting it means writing a QUIC
 transport from scratch (packet and header protection, loss recovery, congestion
 control, flow control) plus HTTP/3 and QPACK — an order of magnitude more code
-than the entire TLS stack here, for a handful of profiles versus 570 pairs over
+than the entire TLS stack here, for a handful of profiles versus 656 pairs over
 HTTP/2. Measured, not assumed: iOS Safari doesn't send UDP at all in the cases
 checked.
 

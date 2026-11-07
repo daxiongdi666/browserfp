@@ -126,15 +126,20 @@ def key_of(case):
 #                        **不许借桌面那份顶上** —— Android Chrome 的
 #                        ClientHello 与桌面不同，段表刻意分开建就是因为这个。
 #                        这几行是 2026-10-25 把扫描上限从 153 抬到 156（为覆盖
-#                        Codex Desktop 的 Chrome/156）之后新**暴露**的旧缺口，
-#                        不是覆盖倒退；生产三台当时的 no_profile 全是桌面
-#                        chrome/156 与 edge/156，移动端一条都没有。
+#                        Codex Desktop 的 Chrome/156）、2026-11-06 再抬到 157
+#                        （Chrome/157，同一个 Codex Desktop 场景）之后新
+#                        **暴露**的旧缺口，不是覆盖倒退；生产三台两轮的
+#                        no_profile 全是桌面 chrome/156、edge/156 与
+#                        chrome/157，移动端一条都没有。
 UNREACHABLE = {
     ("safari", 12), ("safari", 13), ("safari", 14),
     ("safari-mobile", 12), ("safari-mobile", 13), ("safari-mobile", 14),
     ("chrome-mobile", 154), ("chrome-mobile", 155), ("chrome-mobile", 156),
+    ("chrome-mobile", 157),
     ("edge-mobile", 154), ("edge-mobile", 155), ("edge-mobile", 156),
+    ("edge-mobile", 157),
     ("opera-mobile", 154), ("opera-mobile", 155), ("opera-mobile", 156),
+    ("opera-mobile", 157),
 }
 
 
