@@ -53,22 +53,26 @@ has to be backed by something that can fail.
 
 | Browser | Versions |
 |---|---|
-| Chrome (desktop) | **70 – 157** |
-| Chrome (mobile) | **70 – 153** |
-| Edge (desktop) | **79 – 157** |
-| Edge (mobile) | **79 – 153** |
+| Chrome (desktop) | **70 – 158** |
+| Chrome (mobile) | **70 – 158** |
+| Edge (desktop) | **79 – 158** |
+| Edge (mobile) | **79 – 158** |
 | Firefox (desktop & mobile) | **78 – 153** |
-| Opera (desktop) | **70 – 157** |
-| Opera (mobile) | **70 – 153** |
+| Opera (desktop) | **70 – 158** |
+| Opera (mobile) | **70 – 158** |
 | Safari (desktop & mobile) | **15 – 27** |
 
-That's **656 (brand, version) pairs**. Desktop 154–157 are covered by extending the
-chrome segment; the mobile segment table's last segment is `substitutable=false`
+The pair count is ⚠️**stale** (656 was last recomputed for the 157 round; this 158
+bump hasn't been folded in). Desktop 154–158 are covered by extending the chrome
+segment; the mobile segment table's last segment is `substitutable=false`
 (no captured golden inside the segment), and we deliberately do **not** borrow the
-desktop profile for it -- Android Chrome's ClientHello differs from desktop, and
-passing a desktop fingerprint off as mobile is exactly the split-brain this library
-refuses. Hence the differing upper bounds above. They collapse to far fewer distinct byte
-forms, because consecutive releases usually share a byte-identical ClientHello:
+desktop profile for it -- Android Chrome's ClientHello differs from desktop. Instead,
+`chromiumsrc.extract(..., platform="android")` is diffed field-by-field against the
+same-version desktop table to confirm they match, then `same_as_desktop=true` lets
+uamap fall back to the desktop profile's bytes -- that's a verified equivalence, not
+a borrow. Desktop and mobile upper bounds have matched since 2026-11-07. They collapse
+to far fewer distinct byte forms, because consecutive releases usually share a
+byte-identical ClientHello:
 
 | | |
 |---|---|

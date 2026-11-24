@@ -26,11 +26,12 @@ from oracle.uamap import UAMapper                              # noqa: E402
 # 降下来后手动改小，这样"覆盖变好"是一次显式的决定而不是自动漂移。
 BASELINE = {
     "chrome": 0,             # 已全覆盖
-    # ✅ 2026-11-07 清零（曾为 154-157 四个缺口）。
+    # ✅ 2026-11-07 清零（曾为 154-157 四个缺口）；2026-11-23 扫描上限再抬到 158
+    # （Codex Desktop webview UA 升级），同一清法延续覆盖，缺口仍为 0。
     #
     # 清法**不是**真机采 Android，而是把 chrome-mobile.json 的 scanned 由 [70,153] 抬到
-    # [70,157]、末段 to 由 153 改 157 —— 该段 same_as_desktop=true，走 uamap 的桌面等价回落。
-    # 判据：`chromiumsrc.extract(m, platform="android"/"desktop")` 对 M154/155/156/157
+    # [70,158]、末段 to 由 153 改 158 —— 该段 same_as_desktop=true，走 uamap 的桌面等价回落。
+    # 判据：`chromiumsrc.extract(m, platform="android"/"desktop")` 对 M154/155/156/157/158
     # **逐字段相同**（含后量子组 x25519_mlkem768 两平台均已启用），且这几版的 Android 表
     # 相互之间同段。与支撑 133-152 的是同一类证据。
     #

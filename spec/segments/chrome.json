@@ -2,7 +2,7 @@
   "brand": "chrome",
   "scanned": [
     70,
-    157
+    158
   ],
   "segments": [
     {
@@ -969,7 +969,7 @@
       "from": 153,
       "same_as_desktop": false,
       "substitutable": true,
-      "substitution_reason": "['real'] 各自内部一致（共 1 个版本） (M154 & M155 & M156 三表同 M153；BoringSSL revision 变但扩展/签名/curves 表未变。M156 另有真机实采印证：Chrome for Testing 156.0.8078.47 的 ClientHello 与 golden chrome153 在全部确定性维度逐字段相同——cipher 列表、扩展集合(去 GREASE/SNI)、sigalgs、curves、alpn、supported_versions、psk_modes、cert_compression、point_formats、ech、client_version；差异只有扩展顺序(Chrome 自 110 起随机置换)与 GREASE 取值(每连接随机)，JA4_b/JA4_c 与 real:chrome153 profile 完全一致) M157 追加（2026-11-06，源码判据，无真机实采）：M157 的 extensions_set / sign_sigalgs / verify_sigalgs / verify_prefs / curves / key_share_groups / ext_order / alps / ech / channel_id / cipher_excludes 与 M153 逐字段相同，只有 boringssl_revision 变（defe5810→5b83e5d1）。逐文件比对该两个 revision 与 Chromium 两个 tag 的 ClientHello 决定点，差异全部为重构或与客户端 ClientHello 无关：① BoringSSL 把 TLS1.3 cipher 顺序从 handshake_client.cc 的硬编码数组改为可配置的 config->tls13_cipher_list，但默认填充函数 ssl_create_default_tls13_cipher_list() 用的 kCiphersAESHardware / kCiphersNoAESHardware 与 M153 的数组逐项同序，Chromium 侧也没有改写该表（SSL_set_compliance_policy 的调用点两版逐字符相同）；② SSL_SESSION→SSLSession 类型改名；③ trust_anchor_ids 只收紧了**入站**校验，发不发仍只由 !trust_anchor_ids.empty() 决定，且 kTLSTrustAnchorIDs/kNonMtcTrustAnchorIDs 两版都是 ENABLED_BY_DEFAULT（JA4 只哈希扩展类型不哈希取值）；④ ECH 的 GetEchMode 查询搬进 SSLClientContext，SSL_set_enable_ech_grease 调用点不变。net/base/features.cc 里全部 TLS 相关 feature 默认值两版一致（仅 kHttpCacheZstd* 翻成 ENABLED，与 TLS/h2 维度无关）。⚠ 与 M154-156 不同，M157 没有真机实采印证 —— 按 chromiumsrc.py 自己的口径，源码只能否证不能证明（Finch 可在运行期覆盖），该段 157 的置信度低于 154-156。",
+      "substitution_reason": "['real'] 各自内部一致（共 1 个版本） (M154 & M155 & M156 三表同 M153；BoringSSL revision 变但扩展/签名/curves 表未变。M156 另有真机实采印证：Chrome for Testing 156.0.8078.47 的 ClientHello 与 golden chrome153 在全部确定性维度逐字段相同——cipher 列表、扩展集合(去 GREASE/SNI)、sigalgs、curves、alpn、supported_versions、psk_modes、cert_compression、point_formats、ech、client_version；差异只有扩展顺序(Chrome 自 110 起随机置换)与 GREASE 取值(每连接随机)，JA4_b/JA4_c 与 real:chrome153 profile 完全一致) M157 追加（2026-11-06，源码判据，无真机实采）：M157 的 extensions_set / sign_sigalgs / verify_sigalgs / verify_prefs / curves / key_share_groups / ext_order / alps / ech / channel_id / cipher_excludes 与 M153 逐字段相同，只有 boringssl_revision 变（defe5810→5b83e5d1）。逐文件比对该两个 revision 与 Chromium 两个 tag 的 ClientHello 决定点，差异全部为重构或与客户端 ClientHello 无关：① BoringSSL 把 TLS1.3 cipher 顺序从 handshake_client.cc 的硬编码数组改为可配置的 config->tls13_cipher_list，但默认填充函数 ssl_create_default_tls13_cipher_list() 用的 kCiphersAESHardware / kCiphersNoAESHardware 与 M153 的数组逐项同序，Chromium 侧也没有改写该表（SSL_set_compliance_policy 的调用点两版逐字符相同）；② SSL_SESSION→SSLSession 类型改名；③ trust_anchor_ids 只收紧了**入站**校验，发不发仍只由 !trust_anchor_ids.empty() 决定，且 kTLSTrustAnchorIDs/kNonMtcTrustAnchorIDs 两版都是 ENABLED_BY_DEFAULT（JA4 只哈希扩展类型不哈希取值）；④ ECH 的 GetEchMode 查询搬进 SSLClientContext，SSL_set_enable_ech_grease 调用点不变。net/base/features.cc 里全部 TLS 相关 feature 默认值两版一致（仅 kHttpCacheZstd* 翻成 ENABLED，与 TLS/h2 维度无关）。⚠ 与 M154-156 不同，M157 没有真机实采印证 —— 按 chromiumsrc.py 自己的口径，源码只能否证不能证明（Finch 可在运行期覆盖），该段 157 的置信度低于 154-156。 M158 追加（2026-11-23，源码判据，无真机实采；codex desktop webview UA 升到 Chrome/158）：chromiumsrc.extract(158) 的 extensions_set / sign_sigalgs / verify_sigalgs / curves / key_share_groups 与 M153/M157 逐字段相同，只有 boringssl_revision 变（5b83e5d1→ea9f3a34）。逐文件比对该两个 revision 的 ClientHello 决定点：ssl/handshake_client.cc 与 ssl/ssl_cipher.cc 字节级相同（M158 甚至没有 M157 那次的 cipher 顺序重构）；ssl/ssl_privkey.cc、ssl/encrypted_client_hello.cc、include/openssl/ssl.h 的全部差异都是把裸指针参数改成 const 指针 / up_ref 改名 dup_ref 的签名级重构，无一处影响 ClientHello 字节。net/base/features.cc 在两个 Chromium tag（157.0.8103.78→158.0.8127.88）之间唯一相关变化是 kTlsGreaseSigalgs 这个 feature 本身被删除；追查 net/socket/ssl_client_socket_impl.cc 确认这不是行为回退，而是 BoringSSL 把 SSL_CTX_set_grease_sigalgs_enabled 折进了 SSL_CTX_set_grease_enabled（M157 两个调用点都是 enabled=1，M158 合并后仍是 enabled=1，发不发 GREASE sigalgs 没变）。h2：chromiumh2.chrome_h2(153..158) × 6 品牌全部一致。该段 158 的置信度与 157 相当（均无真机实采）。",
       "tables": {
         "alps": true,
         "boringssl": "1a5078d343ba5d9501062caf11e3173fc364dc59",
@@ -1065,7 +1065,7 @@
           "SSL_SIGN_RSA_PKCS1_SHA1"
         ]
       },
-      "to": 157
+      "to": 158
     }
   ],
   "substitutable_segments": 10,
